@@ -1,4 +1,25 @@
-taches = []
+import json
+from pathlib import Path
+
+FICHIER_TACHES = Path("taches.json")
+
+
+def charger_taches():
+    if FICHIER_TACHES.exists():
+        try:
+            with FICHIER_TACHES.open("r", encoding="utf-8") as fichier:
+                return json.load(fichier)
+        except (json.JSONDecodeError, OSError):
+            print("Impossible de lire la sauvegarde ; une liste vide sera utilisée.")
+    return []
+
+
+def sauvegarder_taches(taches):
+    with FICHIER_TACHES.open("w", encoding="utf-8") as fichier:
+        json.dump(taches, fichier, ensure_ascii=False, indent=2)
+
+
+taches = charger_taches()
 
 def afficher_menu():
     print("\n--- Gestionnaire de tâches ---")
@@ -22,6 +43,7 @@ while True:
         nouvelle_tache = input("Nouvelle tâche : ").strip()
         if nouvelle_tache:
             taches.append(nouvelle_tache)
+            sauvegarder_taches(taches)
             print("Tâche ajoutée.")
 
     elif choix == "3":
@@ -36,6 +58,7 @@ while True:
 
                 if 1 <= numero <= len(taches):
                     tache_supprimee = taches.pop(numero - 1)
+                    sauvegarder_taches(taches)
                     print(f"Tâche supprimée : {tache_supprimee}")
                 else:
                     print("Numéro invalide.")
