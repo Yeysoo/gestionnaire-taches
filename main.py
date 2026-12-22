@@ -25,7 +25,22 @@ while True:
             print("Tâche ajoutée.")
 
     elif choix == "3":
-        print("La suppression sera ajoutée dans une prochaine étape.")
+        if not taches:
+            print("Aucune tâche à supprimer.")
+        else:
+            for numero, tache in enumerate(taches, start=1):
+                print(f"{numero}. {tache}")
+
+            try:
+                numero = int(input("Numéro de la tâche à supprimer : "))
+
+                if 1 <= numero <= len(taches):
+                    tache_supprimee = taches.pop(numero - 1)
+                    print(f"Tâche supprimée : {tache_supprimee}")
+                else:
+                    print("Numéro invalide.")
+            except ValueError:
+                print("Saisis un numéro valide.")
 
     elif choix == "4":
         print("Au revoir !")
